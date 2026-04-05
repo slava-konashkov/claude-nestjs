@@ -1,0 +1,29 @@
+{
+  "enabledMcpjsonServers": ["context7", "figma", "github"],
+  "permissions": {
+    "deny": [
+      "Read(./apps/api/.env)",
+      "Read(./apps/web/.env.local)",
+      "Read(./.env)"
+    ]
+  },
+  "model": "opusplan",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "docker compose exec -T api npm run lint:fix 2>/dev/null || true",
+            "statusMessage": "Fixing ESLint issues..."
+          },
+          {
+            "type": "command",
+            "command": "docker compose exec -T api npm run format 2>/dev/null || true",
+            "statusMessage": "Formatting with Prettier..."
+          }
+        ]
+      }
+    ]
+  }
+}
